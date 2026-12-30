@@ -16,11 +16,11 @@ cd "$ESP32AI"
 COMMON="--arm ple --vocab 4096 --d-model 128 --n-layers 6 --n-heads 4 --ple-dim 128 \
     --target-core 2500000 --seq-len 256"
 
-# The cat: the pairs, 2,000 steps on Clippy's English base, the last 300 quantisation-aware
-# (about 6 minutes on an M3 MacBook)
+# The cat: the pairs for all five kinds, 3,000 steps on Clippy's English base, the last 300
+# quantisation-aware (about 9 minutes on an M3 MacBook)
 ESP32AI_DATA=data/cat-ts ESP32AI_ALIGN_EOT=0 ESP32AI_QAT_STEPS=300 \
 ESP32AI_INIT=runs/ple-clippy-base25-s0.pt PYTHONPATH=src $PY research/tinystories/train.py $COMMON \
-    --batch-size 16 --steps 2000 --lr 3e-4 --warmup 100 --eval-every 250 --tag cat-ft25
+    --batch-size 16 --steps 3000 --lr 3e-4 --warmup 100 --eval-every 250 --tag cat-ft25
 
 # Export to the device format. export.py writes artifacts/tinystories, so keep a copy of
 # whatever is there and put it back afterwards.
