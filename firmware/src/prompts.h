@@ -3,7 +3,7 @@
 
 #define N_PROMPTS 60
 #define N_VOICES 5
-#define N_AVOID 0
+#define N_AVOID 3
 #define MAX_BOOST 16
 #define MODEL_CRC_BYTES 65536
 #define MODEL_CRC 0x6b7d3df9u   // zlib's CRC-32
@@ -390,10 +390,12 @@ static const unsigned char PROMPT_LEN[N_VOICES][N_PROMPTS] = {
   {22, 23, 22, 20, 23, 19, 20, 21, 21, 22, 20, 20, 19, 21, 20, 19, 21, 20, 21, 20, 19, 20, 19, 20, 20, 23, 20, 19, 19, 21, 20, 22, 19, 22, 23, 19, 22, 22, 21, 19, 20, 21, 22, 20, 25, 22, 20, 20, 22, 23, 23, 20, 20, 23, 20, 19, 20, 23, 20, 20},
   {20, 21, 20, 18, 21, 17, 18, 19, 19, 20, 18, 18, 17, 19, 18, 17, 19, 18, 19, 18, 17, 18, 17, 18, 18, 21, 18, 17, 17, 19, 18, 20, 17, 20, 21, 17, 20, 20, 19, 17, 18, 19, 20, 18, 23, 20, 18, 18, 20, 21, 21, 18, 18, 21, 18, 17, 18, 21, 18, 18},
 };
-static const short AVOID_IDS[1][4] = {
-  {0},
+static const short AVOID_IDS[3][4] = {
+  {281, 982},
+  {966, 982},
+  {281, 3148},
 };
-static const int AVOID_LEN[1] = {1};
+static const int AVOID_LEN[3] = {2, 2, 2};
 static const short BOOST_IDS[N_PROMPTS][MAX_BOOST] = {
   {634, 221},
   {960, 2348, 696, 308},

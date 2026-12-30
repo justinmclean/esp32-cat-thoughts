@@ -3,7 +3,7 @@
 device's inference code. Encodes each line with model/tokenizer.json.
 
     $ESP32AI/.venv/bin/python chat_c.py ["a line" ...]  [-t 0.4] [-s 1] [-n 1] [-m model] [-c kitten]
-        [-rp 1.5] [-wp 3] [-op 2] [-v]
+        [-rp 1.5] [-wp 20] [-op 2] [-v]
 
 -n N writes N replies per line and keeps the best by score() (1: no picking);
 -v prints all N with their scores. -rp takes this much off the logit of a token that would
@@ -32,7 +32,7 @@ STOP = set("""i im i'm a an the to my me you your is it its it's and or of in on
 this that be am are was just can can't cant do don't why what how again please help
 won't wont will so like""".split())
 CRUTCHES = []                                          # the model's fallbacks, if it has any
-AVOID = []
+AVOID = [" page", " Page", " pages"]                   # as tools/make_prompts.py
 
 
 def words(s):
@@ -61,7 +61,7 @@ def score(line, reply):
 
 
 args = sys.argv[1:]
-opt = {"-t": "0.4", "-s": "1", "-n": "1", "-m": "../firmware/model", "-rp": "1.5", "-wp": "3", "-op": "2", "-b": "0", "-c": ""}
+opt = {"-t": "0.4", "-s": "1", "-n": "1", "-m": "../firmware/model", "-rp": "1.5", "-wp": "20", "-op": "2", "-b": "0", "-c": ""}
 for k in opt:
     if k in args:
         i = args.index(k); opt[k] = args[i + 1]; del args[i:i + 2]

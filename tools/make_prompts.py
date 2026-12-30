@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Write firmware/src/prompts.h: the lines you can pick, encoded once per kind of cat, the model's
-stock phrases to discourage (AVOID, none for now), per line the first token of each of its own
+stock phrases to discourage (AVOID), per line the first token of each of its own
 words, which the board encourages until the reply has used them, and a checksum of the model
 so the app refuses a different model in its place (Clippy's has the same shape).
 
@@ -17,7 +17,10 @@ from tokenizers import Tokenizer
 HERE = Path(__file__).resolve().parent.parent
 LINES = [l for l in (HERE / "tools/lines.txt").read_text().splitlines() if l.strip()]
 VOICES = [("superior", "Superior"), ("kitten", "Kitten"), ("anxious", "Anxious"), ("drama", "Drama"), ("old", "Old")]
-AVOID = []                                             # stock phrases, at most 4 tokens each
+# Stock phrases, at most 4 tokens each: the app takes WORD_PENALTY off their last token. " page" is
+# the superior cat's ledger joke ("noted in the ledger, page forty") without the ledger, tacked on
+# where it means nothing. None of the lines mention a page.
+AVOID = [" page", " Page", " pages"]
 STOP = set("""i im i'm a an the to my me you your is it its it's and or of in on at for with
 this that be am are was just can can't cant do don't why what how again please help
 won't wont will so like""".split())                    # the same as training/chat_c.py

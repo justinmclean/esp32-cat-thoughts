@@ -36,7 +36,8 @@ static const float TEMPERATURE = 0.4f;
 static const float MIN_P = 0.1f;           // drop pieces under a tenth of the top one's chance
 static const int TOP_K = 40;
 static const float REPEAT_PENALTY = 1.5f;  // a token that would repeat a two-token run, or the last one
-static const float WORD_PENALTY = 3.0f;    // the model's stock phrases (AVOID in prompts.h, none yet)
+static const float WORD_PENALTY = 20.0f;   // a ban on AVOID in prompts.h: after " p" the model is too
+                                           // sure of "age" for a few points to stop " page"
 static const float WORD_BONUS = 1.0f;      // the line's own words, until the reply has used them
 static const float OPENING_PENALTY = 2.0f; // the previous reply's first token, first again
 static const size_t SRAM_RESERVE = 48 * 1024;
