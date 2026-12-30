@@ -1,0 +1,9 @@
+firmware/.pio/
+__pycache__/
+.claude/
+platformio_local.ini
+training/host/cat
+# Training data from gen.py and the trainer's output
+training/out/
+# Local exports of earlier and trial models; the one in use is firmware/model
+training/model*/
