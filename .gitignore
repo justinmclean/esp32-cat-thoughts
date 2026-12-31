@@ -7,3 +7,7 @@ training/host/cat
 training/out/
 # Local exports of earlier and trial models; the one in use is firmware/model
 training/model*/
+# Built here, uploaded to Hugging Face from here
+/hf-upload/
+tools/space_check
+tools/space_test/
